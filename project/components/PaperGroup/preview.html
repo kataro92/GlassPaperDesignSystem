@@ -1,0 +1,15 @@
+<!-- @dsCard group="Surfaces" height=250 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>preview</title></head>
+<body>
+<div id="root" class="gk-stage gk-stage--col"></div>
+<script>
+  var G = window.GiayKinh, h = React.createElement, I = {"close":"/_blob/1466c349b85d1bacb14af52808ec2546","culture":"/_blob/b0918f55e00551a58529fd9465150a10","down":"/_blob/94492043f6a06bb4693062513abdfca8","left":"/_blob/e95e84a15b1905a92de0f22511debcff","month":"/_blob/b1a5954e5bc6f0850b4a447ad85a2cca","right":"/_blob/7fc6d36582d465fabb9ad6a521b1dd98","settings":"/_blob/a5f129755998b100e8b3578513b49a75"}, M = {"wave":"/_blob/83acaef1048c8412dfecb93775be7c3b","think":"/_blob/f309f3e8a8721ced8786b7dcc27b3a1b","speak":"/_blob/26a185cb9f4345052a6d3332f6adc716"};
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+      h(G.PaperGroup, { title: 'Giao diện', summary: 'Sáng, Tối hoặc theo thiết bị', chevron: I.down, defaultOpen: true },
+        h(G.Switch, { label: 'Giảm chuyển động', description: 'Giữ cảnh nền đứng yên', defaultChecked: true })),
+      h(G.PaperGroup, { title: 'Nhắc nhở', summary: 'Ngày rằm, mùng một và ngày giỗ', chevron: I.down }, 'Chưa có nhắc nhở.')));
+</script>
+</body>
+</html>

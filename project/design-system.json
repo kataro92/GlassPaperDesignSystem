@@ -1,0 +1,138 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-27T06:41:44.502Z"
+ },
+ "title": "Giấy & Kính",
+ "namespace": "GiayKinh",
+ "libraries": [
+  {
+   "name": "react",
+   "version": "18"
+  },
+  {
+   "name": "react-dom",
+   "version": "18"
+  }
+ ],
+ "sections": {},
+ "groups": [
+  "Icons",
+  "Mascot"
+ ],
+ "assetGroups": {
+  "Icons": {
+   "name": "Icons",
+   "tile": "xs",
+   "order": [
+    "close.svg",
+    "culture.svg",
+    "down.svg",
+    "left.svg",
+    "month.svg",
+    "right.svg",
+    "settings.svg"
+   ],
+   "files": {
+    "close.svg": {
+     "name": "close.svg",
+     "blob": "1466c349b85d1bacb14af52808ec2546",
+     "size": 285,
+     "type": "image/svg+xml"
+    },
+    "culture.svg": {
+     "name": "culture.svg",
+     "blob": "b0918f55e00551a58529fd9465150a10",
+     "size": 553,
+     "type": "image/svg+xml"
+    },
+    "down.svg": {
+     "name": "down.svg",
+     "blob": "94492043f6a06bb4693062513abdfca8",
+     "size": 277,
+     "type": "image/svg+xml"
+    },
+    "left.svg": {
+     "name": "left.svg",
+     "blob": "e95e84a15b1905a92de0f22511debcff",
+     "size": 277,
+     "type": "image/svg+xml"
+    },
+    "month.svg": {
+     "name": "month.svg",
+     "blob": "b1a5954e5bc6f0850b4a447ad85a2cca",
+     "size": 760,
+     "type": "image/svg+xml"
+    },
+    "right.svg": {
+     "name": "right.svg",
+     "blob": "7fc6d36582d465fabb9ad6a521b1dd98",
+     "size": 277,
+     "type": "image/svg+xml"
+    },
+    "settings.svg": {
+     "name": "settings.svg",
+     "blob": "a5f129755998b100e8b3578513b49a75",
+     "size": 1886,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Mascot": {
+   "name": "Mascot",
+   "tile": "m",
+   "order": [
+    "hangmi-wave.webp",
+    "hangmi-think.webp",
+    "hangmi-speak.webp",
+    "hangmi-read.webp",
+    "hangmi-celebrate.webp"
+   ],
+   "files": {
+    "hangmi-wave.webp": {
+     "name": "hangmi-wave.webp",
+     "blob": "83acaef1048c8412dfecb93775be7c3b",
+     "size": 48976,
+     "type": "image/webp"
+    },
+    "hangmi-think.webp": {
+     "name": "hangmi-think.webp",
+     "blob": "f309f3e8a8721ced8786b7dcc27b3a1b",
+     "size": 51344,
+     "type": "image/webp"
+    },
+    "hangmi-speak.webp": {
+     "name": "hangmi-speak.webp",
+     "blob": "26a185cb9f4345052a6d3332f6adc716",
+     "size": 68492,
+     "type": "image/webp"
+    },
+    "hangmi-read.webp": {
+     "name": "hangmi-read.webp",
+     "blob": "3ab9434edcadbf8f66fc6beca51f8e1e",
+     "size": 61244,
+     "type": "image/webp"
+    },
+    "hangmi-celebrate.webp": {
+     "name": "hangmi-celebrate.webp",
+     "blob": "02f22c7f267a08ab35180b51419366cc",
+     "size": 72682,
+     "type": "image/webp"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Claude",
+  "at": "2026-11-27T06:41:44.502Z",
+  "via": "Claude Code",
+  "note": "New system from Kalendar and KKoreaHangul"
+ }
+}
