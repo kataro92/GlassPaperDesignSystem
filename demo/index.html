@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giấy & Kính · Demo</title>
+<!-- 1. Tokens (colors, type, spacing, fonts), then 2. component styles -->
+<link rel="stylesheet" href="../dist/tokens.css">
+<link rel="stylesheet" href="../dist/giay-kinh.css">
+<style>
+  /* Demo layout only. Everything visual comes from the tokens. */
+  body { min-height: 100vh; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--space-8) max(var(--space-4), env(safe-area-inset-right)) var(--space-8) max(var(--space-4), env(safe-area-inset-left)); display: grid; gap: var(--space-8); }
+  .top { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: end; justify-content: space-between; }
+  .top h1 { margin: 0; }
+  .top p { margin: var(--space-1) 0 0; color: var(--ink-muted); max-width: 52ch; }
+  .seg { display: inline-flex; padding: 4px; gap: 4px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-solar); }
+  .seg button { min-height: 40px; padding: 0 var(--space-4); border: 0; border-radius: 12px; background: transparent; color: var(--ink-muted); font: 600 14px/1 var(--font-sans); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: var(--shadow-paper); }
+  .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  section > h2 { margin: 0 0 var(--space-4); }
+  .note { margin: calc(-1 * var(--space-3)) 0 var(--space-4); color: var(--ink-muted); font-size: 14px; }
+  .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-6); }
+  .phone { position: relative; overflow: hidden; min-height: 640px; border: 1px solid var(--line); border-radius: 36px; box-shadow: var(--shadow-dialog); display: flex; flex-direction: column; }
+  .phone__label { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 3; color: var(--ink-muted); font: 500 11px/16px var(--font-sans); }
+  .cal { background: var(--paper); }
+  .cal__top, .cal__bottom { display: flex; justify-content: space-between; align-items: stretch; }
+  .cal__weekday { align-self: center; padding: 0 var(--space-2); color: var(--accent); font: 500 19px/26px var(--font-serif); white-space: nowrap; }
+  .cal .gk-date { min-width: 0; flex: 0 1 96px; padding: var(--space-3); }
+  .cal .gk-date__value:not(.gk-date__value--serif) { font-size: 40px; }
+  .cal__mid { flex: 1; display: grid; place-items: center; align-content: center; gap: var(--space-2); text-align: center; padding: var(--space-4); }
+  .cal__solar { color: var(--ink); font-size: clamp(120px, 34vw, 150px); }
+  .cal__lunar { color: var(--accent); font-size: 112px; }
+  .cal__now { display: inline-flex; gap: var(--space-2); align-items: center; padding: 6px var(--space-4); border-radius: var(--radius-pill); background: var(--surface-current); color: var(--ink-current); font: 600 14px/20px var(--font-sans); }
+  .cal__good { color: var(--ink-muted); font-size: 12px; line-height: 19px; text-align: center; align-self: center; }
+  .cal__good strong { display: block; color: var(--accent); font: 500 15px/1.4 var(--font-serif); }
+  .learn__scroll { flex: 1; overflow: auto; display: grid; align-content: start; gap: var(--space-4); padding: 44px var(--space-4) var(--space-4); }
+  .learn__scroll h3 { margin: 0; }
+  .learn__scroll .sub { margin: -12px 0 0; color: var(--ink-muted); }
+  .settings { background: var(--paper); }
+  .settings__body { display: grid; gap: var(--space-3); padding: 44px var(--space-4) var(--space-4); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-6); align-items: start; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-2); }
+  .sw { border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: var(--paper); }
+  .sw i { display: block; height: 52px; }
+  .sw b { display: block; padding: 6px 10px 0; font: 600 12px/1.4 var(--font-sans); }
+  .sw code { display: block; padding: 0 10px 8px; color: var(--ink-muted); font: 11px/1.5 ui-monospace, Consolas, monospace; }
+  .types { display: grid; gap: var(--space-3); }
+  .type-row { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: var(--space-4); align-items: baseline; padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }
+  .type-row code { color: var(--ink-muted); font: 12px/1.4 ui-monospace, Consolas, monospace; }
+  .type-row span { min-width: 0; overflow-wrap: anywhere; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+  .panel { padding: var(--space-6); border-radius: var(--radius-lg); }
+  @media (max-width: 520px) { .type-row { grid-template-columns: 1fr; gap: 2px; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- 3. React 18 (UMD) and the component bundle, which defines window.GiayKinh -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="../dist/giay-kinh.js"></script>
+<script>
+  var G = window.GiayKinh, h = React.createElement;
+  var ICON = function (n) { return '../dist/icons/' + n + '.svg'; };
+  var MASCOT = function (n) { return '../dist/mascot/hangmi-' + n + '.webp'; };
+
+  function ThemeSwitch() {
+    var st = React.useState(document.documentElement.getAttribute('data-theme') || 'auto'), theme = st[0], set = st[1];
+    function choose(t) {
+      if (t === 'auto') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', t);
+      set(t);
+    }
+    return h('div', { className: 'seg', role: 'group', 'aria-label': 'Giao diện' },
+      [['light', 'Sáng'], ['dark', 'Tối'], ['auto', 'Tự động']].map(function (o) {
+        return h('button', { key: o[0], type: 'button', 'aria-pressed': theme === o[0] ? 'true' : 'false', onClick: function () { choose(o[0]); } }, o[1]);
+      }));
+  }
+
+  function CalendarScreen() {
+    return h('div', { className: 'phone cal' },
+      h('div', { className: 'cal__top' },
+        h(G.DateTile, { label: 'Tháng', value: '9', corner: 'tl' }),
+        h('span', { className: 'cal__weekday' }, 'Thứ sáu'),
+        h(G.DateTile, { label: 'Năm', value: '2026', corner: 'tr' })),
+      h('div', { className: 'cal__mid' },
+        h('span', { className: 'gk-type-numeral-hero cal__solar' }, '25'),
+        h('span', { className: 'gk-type-accent-line', style: { color: 'var(--accent)' } }, 'Tết Trung thu'),
+        h('span', { className: 'cal__now' }, h(G.Icon, { src: ICON('culture'), size: 'xs' }), 'Giờ Nhâm Dần · Canh 5'),
+        h('span', { className: 'gk-type-numeral-lg cal__lunar' }, '15'),
+        h('div', { className: 'row', style: { justifyContent: 'center' } }, h(G.Tag, { tone: 'accent' }, 'Hôm nay'), h(G.Tag, { tone: 'support' }, 'Hoàng đạo'))),
+      h('div', { className: 'cal__bottom' },
+        h(G.DateTile, { label: 'Tháng', value: '8', corner: 'bl', tone: 'lunar' }),
+        h('span', { className: 'cal__good' }, 'Ngày tốt', h('strong', null, 'Khởi công, xuất hành')),
+        h(G.DateTile, { label: 'Năm', value: 'Bính Ngọ', corner: 'br', tone: 'lunar', valueFont: 'serif' })));
+  }
+
+  function LearningScreen() {
+    var st = React.useState('ㄴ'), sel = st[0], setSel = st[1];
+    var glyphs = [['ㄱ', 'g/k', 'Giyeok', 'consonant'], ['ㄴ', 'n', 'Nieun', 'consonant'], ['ㄷ', 'd/t', 'Digeut', 'consonant'], ['ㄹ', 'r/l', 'Rieul', 'consonant'],
+      ['ㅏ', 'a', 'A', 'vowel'], ['ㅓ', 'eo', 'Eo', 'vowel'], ['ㅂ', 'p', 'Patchim', 'final'], ['ㅇ', 'ng', 'Patchim', 'final']];
+    return h('div', { className: 'phone gk-wash' },
+      h('div', { className: 'learn__scroll' },
+        h('h3', { className: 'gk-type-display-sans', style: { fontSize: 28, lineHeight: '36px' } }, 'Bảng chữ cái Hangul'),
+        h('p', { className: 'sub' }, 'Chữ Hàn và cách phát âm tiếng Việt'),
+        h(G.HintBubble, { mascot: MASCOT('wave'), action: h(G.Button, { variant: 'outline', size: 'sm' }, 'Đã hiểu') }, 'Chạm vào một chữ cái để nghe phát âm.'),
+        h('div', { className: 'row' }, h(G.Tag, { tone: 'consonant' }, 'Phụ âm'), h(G.Tag, { tone: 'vowel' }, 'Nguyên âm'), h(G.Tag, { tone: 'final' }, 'Patchim')),
+        h('div', { className: 'gk-glyphs' }, glyphs.map(function (g) {
+          return h(G.GlyphTile, { key: g[0], glyph: g[0], roman: g[1], name: g[2], category: g[3], selected: sel === g[0], onClick: function () { setSel(g[0]); } });
+        }))),
+      h(G.TabBar, { active: 'alphabet', items: [
+        { key: 'alphabet', label: 'Chữ cái', icon: ICON('culture') },
+        { key: 'month', label: 'Lịch học', icon: ICON('month') },
+        { key: 'review', label: 'Ôn tập', icon: ICON('right'), badge: 12 },
+        { key: 'settings', label: 'Cài đặt', icon: ICON('settings') }] }));
+  }
+
+  function SettingsScreen() {
+    return h('div', { className: 'phone settings' },
+      h('div', { className: 'settings__body' },
+        h('h3', { className: 'gk-type-title', style: { margin: 0 } }, 'Cài đặt'),
+        h('fieldset', { className: 'gk-choices' }, h('legend', null, 'Giao diện'),
+          h(G.ChoiceCard, { name: 'demo-theme', value: 'light', label: 'Sáng', description: 'Giấy và mực', preview: '25', previewStyle: { background: '#efe1c9', color: '#8f392f' } }),
+          h(G.ChoiceCard, { name: 'demo-theme', value: 'dark', label: 'Tối', description: 'Đêm sao', preview: '25', previewStyle: { background: '#10182d', color: '#e7c88c' } }),
+          h(G.ChoiceCard, { name: 'demo-theme', value: 'auto', label: 'Tự động', description: 'Theo thiết bị', defaultChecked: true, preview: '25', previewStyle: { background: 'linear-gradient(110deg, #efe1c9 50%, #17213a 50%)', color: '#b79a66' } })),
+        h(G.PaperGroup, { title: 'Nhắc nhở', summary: 'Rằm, mùng một và ôn tập', chevron: ICON('down'), defaultOpen: true },
+          h(G.Switch, { label: 'Nhắc ôn tập mỗi ngày', description: '20:00, khi có thẻ đến hạn', defaultChecked: true }),
+          h(G.Switch, { label: 'Nhắc ngày rằm' })),
+        h(G.PaperGroup, { title: 'Lá số', summary: 'Ngày giờ sinh', chevron: ICON('down') },
+          h('div', { style: { display: 'grid', gap: 12 } },
+            h(G.TextField, { label: 'Ngày sinh', placeholder: 'dd/mm/yyyy', hint: 'Theo lịch dương', inputMode: 'numeric' }),
+            h(G.TextField, { label: 'Giờ sinh', defaultValue: '25:10', error: 'Giờ phải từ 00:00 đến 23:59' }))),
+        h(G.Button, { variant: 'danger', block: true }, 'Xoá dữ liệu trên máy')));
+  }
+
+  function Swatches(props) {
+    return h('div', { className: 'swatches' }, props.names.map(function (n) {
+      return h('div', { key: n, className: 'sw' }, h('i', { style: { background: 'var(--' + n + ')' } }), h('b', null, n), h('code', null, '--' + n));
+    }));
+  }
+
+  var TYPE = [['numeral-hero', '25'], ['numeral-md', '2026'], ['title', 'Một ngày · Hai nhịp lịch'], ['heading', 'Phụ âm cơ bản'], ['accent-line', 'Tết Trung thu'],
+    ['glyph-xl', '한글'], ['display-sans', 'Bảng chữ cái Hangul'], ['body-lg', 'Chạm vào một chữ cái để nghe phát âm.'], ['body', 'Lịch âm dương Việt Nam, có ngày tốt và giờ hoàng đạo.'],
+    ['label', 'Giao diện'], ['caption', 'Mặc định theo thiết bị'], ['eyebrow', 'Tháng'], ['tab', 'Ôn tập']];
+
+  function App() {
+    return h('main', { className: 'wrap' },
+      h('header', { className: 'top' },
+        h('div', null, h('h1', { className: 'gk-type-title', style: { fontSize: 40, lineHeight: '48px' } }, 'Giấy & Kính'),
+          h('p', null, 'Paper for reading, glass for play, a starry night after dark. Every screen below is built only from this design system\'s tokens and components.')),
+        h(ThemeSwitch)),
+      h('section', null, h('h2', { className: 'gk-type-heading' }, 'Three screens, one system'),
+        h('div', { className: 'phones' }, h(CalendarScreen), h(LearningScreen), h(SettingsScreen))),
+      h('section', null, h('h2', { className: 'gk-type-heading' }, 'Buttons'),
+        h('div', { className: 'panel gk-wash row' },
+          h(G.Button, null, 'Đã hiểu'), h(G.Button, { variant: 'glass', icon: ICON('month') }, 'Lịch tháng'), h(G.Button, { variant: 'outline' }, 'Nghe lại'),
+          h(G.Button, { variant: 'quiet' }, 'Để sau'), h(G.Button, { variant: 'danger' }, 'Xoá nhắc nhở'), h(G.Button, { size: 'sm' }, 'Dễ'), h(G.Button, { loading: true }, 'Đang lưu'), h(G.Button, { disabled: true }, 'Tiếp tục'))),
+      h('section', { className: 'grid2' },
+        h('div', null, h('h2', { className: 'gk-type-heading' }, 'Glass'),
+          h('div', { className: 'panel gk-wash', style: { display: 'grid', gap: 16 } },
+            h(G.GlassCard, { title: 'Hôm nay là Hoàng đạo' }, h('p', { style: { margin: 0 } }, 'Ngày tốt cho khởi công và xuất hành.')),
+            h(G.HintBubble, { mascot: MASCOT('celebrate'), action: h(G.Button, { variant: 'primary', size: 'sm' }, 'Học tiếp') }, 'Xong 14 phụ âm cơ bản. Giỏi lắm!'))),
+        h('div', null, h('h2', { className: 'gk-type-heading' }, 'Tags and icons'),
+          h('div', { className: 'row', style: { marginBottom: 16 } }, h(G.Tag, null, 'Kim'), h(G.Tag, { tone: 'support' }, 'Tương sinh'), h(G.Tag, { tone: 'care' }, 'Cần lưu ý'), h(G.Tag, { tone: 'accent' }, 'Hôm nay')),
+          h('div', { className: 'row', style: { color: 'var(--ink)' } }, ['settings', 'month', 'culture', 'left', 'right', 'down', 'close'].map(function (n) { return h(G.Icon, { key: n, src: ICON(n), label: n }); })))),
+      h('section', null, h('h2', { className: 'gk-type-heading' }, 'Color'),
+        h('p', { className: 'note' }, 'Switch the theme above: every swatch is a CSS variable that changes with it.'),
+        h(Swatches, { names: ['paper', 'paper-deep', 'surface-solar', 'surface-lunar', 'surface-current', 'ink', 'ink-muted', 'accent', 'on-accent', 'ornament', 'line', 'line-strong',
+          'script-consonant', 'script-vowel', 'script-final', 'tag-support-bg', 'tag-care-bg', 'warning', 'danger', 'wash-1', 'wash-2', 'wash-3', 'wash-4'] })),
+      h('section', null, h('h2', { className: 'gk-type-heading' }, 'Type'),
+        h('div', { className: 'types' }, TYPE.map(function (t) {
+          return h('div', { key: t[0], className: 'type-row' }, h('code', null, '.gk-type-' + t[0]), h('span', { className: 'gk-type-' + t[0], lang: /[가-힣]/.test(t[1]) ? 'ko' : undefined }, t[1]));
+        }))));
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>

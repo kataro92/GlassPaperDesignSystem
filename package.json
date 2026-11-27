@@ -1,0 +1,23 @@
+{
+  "name": "glass-paper-design-system",
+  "version": "0.1.0",
+  "description": "Giấy & Kính: a warm paper-and-glass design system for Vietnamese mobile and web apps, with light and starry-night themes.",
+  "type": "module",
+  "files": ["dist", "project/tokens.json", "AI_GUIDE.md"],
+  "exports": {
+    ".": { "types": "./dist/giay-kinh.esm.d.ts", "default": "./dist/giay-kinh.esm.js" },
+    "./assets": { "types": "./dist/assets.d.ts", "default": "./dist/assets.js" },
+    "./tokens": "./dist/tokens.js",
+    "./tokens.json": "./dist/tokens.json",
+    "./tokens.css": "./dist/tokens.css",
+    "./giay-kinh.css": "./dist/giay-kinh.css",
+    "./tailwind-preset": "./dist/tailwind-preset.cjs",
+    "./dist/*": "./dist/*"
+  },
+  "peerDependencies": { "react": ">=18" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "demo": "python -m http.server 4173"
+  }
+}
